@@ -16,7 +16,7 @@ GutNotes uses Apple’s StoreKit framework to process optional support purchases
 GutNotes does not provide medical advice, diagnosis, or treatment. This app is intended solely for personal tracking and self-observation purposes. If you have health concerns, please consult a qualified medical professional.
 
 If you have any questions about this Privacy Policy, please contact:
-kumorilab@gmail.com
+cafetaicat@gmail.com
 
 ---
 
@@ -37,7 +37,7 @@ GutNotes は、任意のサポート購入を処理するために Apple の Sto
 GutNotes は、医療上の助言、診断、治療を提供するものではありません。本 App は、個人の記録および自己観察を目的として提供されています。健康上の不安がある場合は、医療専門家へご相談ください。
 
 本プライバシーポリシーについてご質問がある場合は、以下までお問い合わせください：
-kumorilab@gmail.com
+cafetaicat@gmail.com
 
 ---
 
@@ -56,5 +56,5 @@ GutNotes 使用 Apple 的 StoreKit 框架處理選擇性的贊助購買。購買
 GutNotes 不提供醫療建議、診斷或治療。本 App 僅用於個人紀錄與自我觀察用途。如有健康疑慮，請諮詢合格醫療專業人員。
 
 如果你對本隱私權政策有任何問題，請透過以下方式聯絡我：
-kumorilab@gmail.com
+cafetaicat@gmail.com
 
