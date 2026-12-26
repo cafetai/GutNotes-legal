@@ -65,29 +65,57 @@
   .trust li{display:flex;align-items:center;gap:7px}
   .trust svg{flex:none}
 
-  /* phone mock */
+  /* phone mock — interactive demo based on the actual app screen (dark iOS UI) */
   .phone-col{display:flex;flex-direction:column;align-items:center;gap:14px}
-  .phone{width:min(320px,86vw);background:var(--phone);border:1px solid var(--line);border-radius:44px;padding:12px;box-shadow:var(--shadow);transform:rotate(1.5deg)}
-  .screen{background:var(--surface2);border-radius:34px;padding:22px 18px 20px;min-height:520px;display:flex;flex-direction:column}
-  .notch{width:96px;height:22px;background:var(--phone);border-radius:999px;margin:-8px auto 14px}
-  .scr-head{display:flex;justify-content:space-between;align-items:baseline}
-  .scr-head .app{font-weight:800;font-size:1.05rem}
-  .scr-head .date{font-size:.8rem;color:var(--muted)}
-  .scr-sub{font-size:.85rem;color:var(--muted);margin:2px 0 16px}
-  .add-btn{width:100%;border:0;cursor:pointer;background:var(--brand-dark);color:#fff;font:inherit;font-weight:800;font-size:1rem;border-radius:16px;padding:15px;min-height:52px;display:flex;align-items:center;justify-content:center;gap:8px}
-  .add-btn:hover{background:var(--brand)}
-  .add-btn:active{transform:scale(.985)}
-  .entries{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:9px}
-  .entries li{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:11px 14px;display:flex;justify-content:space-between;align-items:center;font-size:.92rem}
-  .entries .t{font-weight:800;font-variant-numeric:tabular-nums}
-  .entries .tag{font-size:.76rem;font-weight:700;color:var(--brand-dark);background:var(--brand-soft);border-radius:999px;padding:3px 10px}
-  .entries li.new{animation:pop .35s ease}
-  @keyframes pop{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
-  .stat{margin-top:auto;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
-  .stat .label{font-size:.82rem;color:var(--muted);font-weight:600}
-  .stat .val{font-size:1.35rem;font-weight:900;font-variant-numeric:tabular-nums}
-  .stat .val small{font-size:.8rem;font-weight:600;color:var(--muted)}
-  .demo-note{font-size:.8rem;color:var(--muted);margin:0;text-align:center}
+  .phone{width:min(344px,92vw);background:#1c1c1e;border:1px solid #3a3a3c;border-radius:48px;padding:10px;box-shadow:var(--shadow)}
+  .screen{position:relative;background:#000;color:#f5f5f7;border-radius:39px;height:640px;overflow:hidden;display:flex;flex-direction:column;font-size:16px;line-height:1.4}
+  .statusbar{flex:none;display:flex;justify-content:space-between;align-items:center;padding:14px 26px 4px;font-size:.92rem;font-weight:700}
+  .statusbar .sicons{display:flex;align-items:center;gap:6px}
+  .battery{display:inline-flex;align-items:center;justify-content:center;background:#e8e8e8;color:#000;font-size:.68rem;font-weight:800;border-radius:6px;padding:1px 6px;min-width:30px}
+  .app-scroll{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:16px 18px 150px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .app-scroll::-webkit-scrollbar{display:none}
+  .timer-row{background:#2c2c2e;border-radius:18px;padding:14px 16px;display:flex;align-items:center;gap:12px;margin-bottom:30px}
+  .timer-row .tlabel{font-size:1.05rem;color:#e8e8e8}
+  .timer-num{margin-left:auto;background:#000;border-radius:10px;min-width:82px;text-align:center;padding:7px 10px;font-size:1.3rem;font-weight:600;font-variant-numeric:tabular-nums}
+  .timer-unit{font-size:1.05rem;color:#e8e8e8}
+  .field{margin-bottom:32px}
+  .field-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-bottom:6px}
+  .field-head .flabel{font-size:1.05rem;color:#f5f5f7}
+  .field-head .flabel .fhint{color:#aeaeb2;font-size:.98rem;margin-left:8px}
+  .field-head .fvalue{color:#d6d6da;font-size:1.02rem;font-variant-numeric:tabular-nums;text-align:right}
+  .field-head .fvalue.set{color:#8fe3b0;font-weight:700}
+  .bristol-row{margin-bottom:16px}
+  .bristol-row .btitle{font-size:1.05rem;color:#d6d6da;margin-bottom:2px}
+  .app-slider{-webkit-appearance:none;appearance:none;width:100%;height:34px;background:transparent;cursor:pointer;margin:0;--fill:0%}
+  .app-slider::-webkit-slider-runnable-track{height:5px;border-radius:999px;background:linear-gradient(to right,#5ac98a var(--fill),#333335 var(--fill))}
+  .app-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:46px;height:29px;border-radius:999px;background:#fff;border:0;margin-top:-12px;box-shadow:0 2px 8px rgba(0,0,0,.55)}
+  .app-slider::-moz-range-track{height:5px;border-radius:999px;background:#333335}
+  .app-slider::-moz-range-progress{height:5px;border-radius:999px;background:#5ac98a}
+  .app-slider::-moz-range-thumb{width:46px;height:29px;border-radius:999px;background:#fff;border:0;box-shadow:0 2px 8px rgba(0,0,0,.55)}
+  .app-slider:focus-visible{outline:2px solid #8fe3b0;outline-offset:2px;border-radius:999px}
+  .ticks{display:flex;justify-content:space-between;padding:0 23px;margin-top:-4px}
+  .ticks i{width:4px;height:4px;border-radius:50%;background:#48484a}
+  .add-bristol{border:0;cursor:pointer;background:#1e3d2c;color:#8fe3b0;font:inherit;font-size:1.02rem;font-weight:600;border-radius:999px;padding:13px 20px;min-height:50px;display:inline-flex;align-items:center;gap:9px;margin-top:4px}
+  .add-bristol:hover{background:#26503a}
+  .add-bristol:active{transform:scale(.98)}
+  .feel-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .feel-btn{border:1px solid #3a3a3c;cursor:pointer;background:#2c2c2e;color:#f5f5f7;font:inherit;font-size:1rem;border-radius:14px;padding:13px 8px;min-height:54px}
+  .feel-btn:hover{background:#3a3a3c}
+  .feel-btn[aria-pressed="true"]{background:#1e3d2c;border-color:#5ac98a;color:#8fe3b0;font-weight:700}
+  .float-capsule{position:absolute;right:14px;bottom:92px;z-index:3;display:flex;align-items:center;gap:6px;background:rgba(44,44,46,.92);border:1px solid #48484a;border-radius:999px;padding:5px;box-shadow:0 12px 30px rgba(0,0,0,.55);backdrop-filter:blur(8px)}
+  .float-capsule button{border:0;cursor:pointer;font:inherit;font-size:1rem;font-weight:700;border-radius:999px;min-height:48px;padding:10px 18px;display:inline-flex;align-items:center;gap:7px}
+  .float-capsule button:active{transform:scale(.97)}
+  .btn-timer{background:transparent;color:#8fe3b0}
+  .btn-timer:hover{background:#3a3a3c}
+  .btn-save{background:#86e3ac;color:#0d2b1a}
+  .btn-save:hover{background:#9aebbc}
+  .save-toast{position:absolute;left:50%;bottom:158px;transform:translate(-50%,8px);z-index:4;background:#1e3d2c;color:#c9f5da;border:1px solid #5ac98a;border-radius:999px;padding:9px 18px;font-size:.92rem;font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;white-space:nowrap;max-width:92%}
+  .save-toast.show{opacity:1;transform:translate(-50%,0)}
+  .tabbar{position:absolute;left:12px;right:12px;bottom:12px;z-index:3;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(36,36,38,.94);border:1px solid #48484a;border-radius:999px;padding:6px;backdrop-filter:blur(10px)}
+  .tab-btn{border:0;cursor:pointer;background:transparent;color:#d6d6da;font:inherit;font-size:.78rem;font-weight:600;border-radius:999px;padding:7px 2px 6px;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+  .tab-btn svg{flex:none}
+  .tab-btn[aria-pressed="true"]{background:#101012;color:#5ac98a}
+  .demo-note{font-size:.82rem;color:var(--muted);margin:0;text-align:center;max-width:340px}
   @media(max-width:860px){
     .hero-grid{grid-template-columns:1fr;gap:40px;padding-top:44px;padding-bottom:56px}
     .phone{transform:none}
@@ -203,7 +231,7 @@
       <div>
         <span class="pill"><span class="dot"></span><span data-i18n="pill">iPhone · 核心紀錄免費</span></span>
         <h1 data-i18n="h1">幾秒記下，<br /><span class="hl">私密留給自己。</span></h1>
-        <p class="lede" data-i18n="lede"><strong>GutNotes｜便便紀錄</strong> 是一款私密快速的排便與日常感受日記。不用註冊、不用填一堆欄位，點一下就完成紀錄；資料留在你的裝置上，開發者不收集。</p>
+        <p class="lede" data-i18n="lede"><strong>GutNotes｜便便紀錄</strong> 是一款私密快速的排便與日常感受日記。不用註冊、不用填一堆欄位，用滑桿與點選幾秒完成紀錄；資料留在你的裝置上，開發者不收集。</p>
         <div class="cta-row">
           <a class="btn btn-store" href="https://apps.apple.com/us/app/gutnotes/id6770604627" target="_blank" rel="noopener" data-i18n-aria="storeAria" aria-label="在 App Store 下載 GutNotes">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 12.54c-.03-2.89 2.36-4.27 2.47-4.34-1.35-1.97-3.44-2.24-4.18-2.27-1.78-.18-3.47 1.05-4.37 1.05-.9 0-2.29-1.02-3.77-1-1.94.03-3.72 1.13-4.72 2.86-2.01 3.49-.51 8.66 1.45 11.5.96 1.39 2.1 2.95 3.6 2.89 1.45-.06 2-.93 3.75-.93s2.25.93 3.78.9c1.56-.02 2.55-1.41 3.5-2.81 1.1-1.61 1.56-3.17 1.58-3.25-.03-.02-3.04-1.17-3.09-4.6ZM14.15 4.06c.8-.97 1.34-2.31 1.19-3.65-1.15.05-2.55.77-3.38 1.74-.74.86-1.39 2.23-1.22 3.55 1.29.1 2.6-.65 3.41-1.64Z"/></svg>
@@ -219,26 +247,109 @@
       </div>
 
       <div class="phone-col">
-        <div class="phone" role="img" data-i18n-aria="phoneAria" aria-label="GutNotes 示意畫面：今日紀錄列表與平均統計">
-          <div class="screen">
-            <div class="notch" aria-hidden="true"></div>
-            <div class="scr-head"><span class="app">GutNotes</span><span class="date" id="demoDate">今天</span></div>
-            <p class="scr-sub" data-i18n="scrSub">安安靜靜，記下就好。</p>
-            <button class="add-btn" id="addBtn" type="button">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-              <span data-i18n="addRecord">新增一筆紀錄</span>
-            </button>
-            <ul class="entries" id="entries">
-              <li><span class="t">08:12</span><span class="tag" data-i18n="recorded">已記錄</span></li>
-              <li><span class="t">13:40</span><span class="tag" data-i18n="recorded">已記錄</span></li>
-            </ul>
-            <div class="stat">
-              <span class="label" data-i18n="statLabel">最近 7 天<br />每日平均</span>
-              <span class="val"><span id="avgVal">1.6</span> <small data-i18n="statUnit">次 / 天</small></span>
+        <div class="phone">
+          <div class="screen" role="group" data-i18n-aria="phoneAria" aria-label="GutNotes 互動示意：依實際 App 畫面製作，可操作計時、滑桿、身體感受與儲存">
+            <div class="statusbar" aria-hidden="true">
+              <span>9:05</span>
+              <span class="sicons">
+                <svg width="17" height="11" viewBox="0 0 17 11" fill="#f5f5f7"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1" opacity=".4"/></svg>
+                <svg width="16" height="12" viewBox="0 0 24 18" fill="none" stroke="#f5f5f7" stroke-width="2.6" stroke-linecap="round"><path d="M2.5 6.5a15 15 0 0 1 19 0"/><path d="M6 10.5a10 10 0 0 1 12 0"/><circle cx="12" cy="15" r="1.6" fill="#f5f5f7" stroke="none"/></svg>
+                <span class="battery">50</span>
+              </span>
             </div>
+
+            <div class="app-scroll" id="appScroll">
+              <div class="timer-row">
+                <span class="tlabel" data-i18n="appTimer">計時</span>
+                <span class="timer-num" id="timerNum">0</span>
+                <span class="timer-unit" data-i18n="appSec">秒</span>
+              </div>
+
+              <div class="field">
+                <div class="field-head">
+                  <span class="flabel" data-i18n="appAmount">數量</span>
+                  <span class="fvalue" id="amountValue" data-i18n="appNotSet">未填</span>
+                </div>
+                <input class="app-slider" id="amountSlider" type="range" min="0" max="5" step="1" value="0" data-i18n-aria="appAmount" aria-label="數量" />
+                <div class="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              </div>
+
+              <div class="field">
+                <div class="field-head">
+                  <span class="flabel"><span data-i18n="appType">類型</span><span class="fhint" id="typeHint" data-i18n="appSelect">請選擇</span></span>
+                </div>
+                <div id="bristolList">
+                  <div class="bristol-row">
+                    <div class="btitle"><span class="bnum">1.</span> <span data-i18n="appBristol">布里斯托類型</span></div>
+                    <input class="app-slider bristol-slider" type="range" min="0" max="7" step="1" value="0" data-i18n-aria="appBristol" aria-label="布里斯托類型" />
+                    <div class="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                  </div>
+                </div>
+                <button class="add-bristol" id="addBristolBtn" type="button">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                  <span data-i18n="appAddBristol">新增布里斯托類型</span>
+                </button>
+              </div>
+
+              <div class="field">
+                <div class="field-head">
+                  <span class="flabel" data-i18n="appUrge">便意</span>
+                  <span class="fvalue" id="urgeValue" data-i18n="appNotSet">未填</span>
+                </div>
+                <input class="app-slider" id="urgeSlider" type="range" min="0" max="5" step="1" value="0" data-i18n-aria="appUrge" aria-label="便意" />
+                <div class="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              </div>
+
+              <div class="field" style="margin-bottom:8px">
+                <div class="field-head">
+                  <span class="flabel" data-i18n="appFeelings">身體感受</span>
+                </div>
+                <div class="feel-grid" id="feelGrid">
+                  <button class="feel-btn" type="button" aria-pressed="false" data-i18n="feelBloat">腹脹</button>
+                  <button class="feel-btn" type="button" aria-pressed="false" data-i18n="feelRumble">腹鳴</button>
+                  <button class="feel-btn" type="button" aria-pressed="false" data-i18n="feelGas">有氣感</button>
+                  <button class="feel-btn" type="button" aria-pressed="false" data-i18n="feelAche">腹痛</button>
+                  <button class="feel-btn" type="button" aria-pressed="false" data-i18n="feelCramp">絞痛</button>
+                  <button class="feel-btn" type="button" aria-pressed="false" data-i18n="feelSmooth">很順</button>
+                  <button class="feel-btn" type="button" aria-pressed="false" data-i18n="feelNormal">普通</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="save-toast" id="saveToast" role="status" aria-live="polite"></div>
+
+            <div class="float-capsule">
+              <button class="btn-timer" id="timerBtn" type="button" aria-pressed="false">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9.5V13l2.5 2"/><path d="M9.5 2.5h5"/></svg>
+                <span id="timerBtnLabel" data-i18n="appTimer">計時</span>
+              </button>
+              <button class="btn-save" id="saveBtn" type="button">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span id="saveBtnLabel" data-i18n="appSave">儲存</span>
+              </button>
+            </div>
+
+            <nav class="tabbar" data-i18n-aria="appTabsAria" aria-label="App 分頁">
+              <button class="tab-btn" type="button" aria-pressed="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                <span data-i18n="tabRecord">記錄</span>
+              </button>
+              <button class="tab-btn" type="button" aria-pressed="false">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="15" height="16" rx="2.5"/><path d="M7 9h7M7 13h5"/><circle cx="18.5" cy="18.5" r="4.5" fill="#242426"/><path d="M18.5 16v5M16 18.5h5"/></svg>
+                <span data-i18n="tabInfluence">影響</span>
+              </button>
+              <button class="tab-btn" type="button" aria-pressed="false">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.3" fill="currentColor" stroke="none"/><circle cx="4.5" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="4.5" cy="18" r="1.3" fill="currentColor" stroke="none"/></svg>
+                <span data-i18n="tabHistory">歷史</span>
+              </button>
+              <button class="tab-btn" type="button" aria-pressed="false">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="8" r="1.5" fill="#242426"/><rect x="10.8" y="11" width="2.4" height="6" rx="1.2" fill="#242426"/></svg>
+                <span data-i18n="tabAbout">關於</span>
+              </button>
+            </nav>
           </div>
         </div>
-        <p class="demo-note" data-i18n="demoNote">示意畫面 — 點「新增一筆紀錄」試試看有多快。</p>
+        <p class="demo-note" data-i18n="demoNote">依實際 App 畫面製作的互動示意 — 試著拖動滑桿、點選身體感受、按計時與儲存。操作只留在這頁，不會送出任何資料。</p>
       </div>
     </div>
   </div>
@@ -256,7 +367,7 @@
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z"/></svg>
           </div>
           <h3 data-i18n="card1Title">快速，幾秒完成</h3>
-          <p data-i18n="card1Body">打開 App、點一下，紀錄就完成了。<strong>不用註冊、不用登入</strong>，也不用在每個欄位之間來回填寫，記完就放下手機。</p>
+          <p data-i18n="card1Body">打開 App，滑桿與點選幾下，紀錄就完成了。<strong>不用註冊、不用登入</strong>，也不用在每個欄位之間來回填寫，記完就放下手機。</p>
         </article>
         <article class="card">
           <div class="icon" aria-hidden="true">
@@ -387,18 +498,24 @@
       navFeatures:"賣點", navWhy:"為什麼做", navFaq:"常見問題", navDownload:"免費下載",
       pill:"iPhone · 核心紀錄免費",
       h1:'幾秒記下，<br /><span class="hl">私密留給自己。</span>',
-      lede:"<strong>GutNotes｜便便紀錄</strong> 是一款私密快速的排便與日常感受日記。不用註冊、不用填一堆欄位，點一下就完成紀錄；資料留在你的裝置上，開發者不收集。",
+      lede:"<strong>GutNotes｜便便紀錄</strong> 是一款私密快速的排便與日常感受日記。不用註冊、不用填一堆欄位，用滑桿與點選幾秒完成紀錄；資料留在你的裝置上，開發者不收集。",
       storeAria:"在 App Store 下載 GutNotes", storeSub:"在 App Store", storeBig:"免費下載", storeBigFinal:"免費下載 GutNotes",
       seeDiff:"看看有什麼不同",
       trust1:"不用註冊帳號", trust2:"資料留在裝置", trust3:"開發者不收集資料",
-      phoneAria:"GutNotes 示意畫面：今日紀錄列表與平均統計",
-      scrSub:"安安靜靜，記下就好。", addRecord:"新增一筆紀錄", recorded:"已記錄", justNow:"剛剛記錄",
-      statLabel:"最近 7 天<br />每日平均", statUnit:"次 / 天",
-      demoNote:"示意畫面 — 點「新增一筆紀錄」試試看有多快。",
+      phoneAria:"GutNotes 互動示意：依實際 App 畫面製作，可操作計時、滑桿、身體感受與儲存",
+      appTimer:"計時", appPause:"暫停", appResume:"繼續", appSec:"秒",
+      appAmount:"數量", appNotSet:"未填", appType:"類型", appSelect:"請選擇",
+      appBristol:"布里斯托類型", appAddBristol:"新增布里斯托類型", appUrge:"便意",
+      appFeelings:"身體感受",
+      feelBloat:"腹脹", feelRumble:"腹鳴", feelGas:"有氣感", feelAche:"腹痛",
+      feelCramp:"絞痛", feelSmooth:"很順", feelNormal:"普通",
+      appSave:"儲存", appSaved:"已儲存", appSavedToast:"✓ 已儲存（示意）",
+      appTabsAria:"App 分頁", tabRecord:"記錄", tabInfluence:"影響", tabHistory:"歷史", tabAbout:"關於",
+      demoNote:"依實際 App 畫面製作的互動示意 — 試著拖動滑桿、點選身體感受、按計時與儲存。操作只留在這頁，不會送出任何資料。",
       sec1Title:"簡單、私密、低壓力",
       sec1Intro:"紀錄這件事，不需要先註冊、也不需要很多步驟。GutNotes 只專注把紀錄做好，而且做得安靜。",
       card1Title:"快速，幾秒完成",
-      card1Body:"打開 App、點一下，紀錄就完成了。<strong>不用註冊、不用登入</strong>，也不用在每個欄位之間來回填寫，記完就放下手機。",
+      card1Body:"打開 App，滑桿與點選幾下，紀錄就完成了。<strong>不用註冊、不用登入</strong>，也不用在每個欄位之間來回填寫，記完就放下手機。",
       card2Title:"私密，資料屬於你",
       card2Body:"紀錄<strong>留在你的裝置上</strong>，開發者不收集你的資料。沒有帳號要管理，你的日常節奏只有你自己看得到。",
       card3Title:"低壓力，不催不吵",
@@ -434,18 +551,24 @@
       navFeatures:"Features", navWhy:"Why GutNotes", navFaq:"FAQ", navDownload:"Free download",
       pill:"iPhone · Core tracking free",
       h1:'Log it in seconds,<br /><span class="hl">keep it private.</span>',
-      lede:"<strong>GutNotes</strong> is a private, quick diary for bowel movements and daily feelings. No sign-up, no long forms — one tap and you're done. Your data stays on your device, and the developer collects nothing.",
+      lede:"<strong>GutNotes</strong> is a private, quick diary for bowel movements and daily feelings. No sign-up, no long forms — a few sliders and taps and you're done in seconds. Your data stays on your device, and the developer collects nothing.",
       storeAria:"Download GutNotes on the App Store", storeSub:"Download on the", storeBig:"App Store", storeBigFinal:"Get GutNotes free",
       seeDiff:"See what's different",
       trust1:"No account needed", trust2:"Data stays on your device", trust3:"Developer collects no data",
-      phoneAria:"GutNotes illustrative screen: today's entries and daily average",
-      scrSub:"Quietly log it, that's all.", addRecord:"Add a record", recorded:"Logged", justNow:"Just now",
-      statLabel:"Last 7 days<br />daily average", statUnit:"times / day",
-      demoNote:"Illustrative screen — tap “Add a record” to see how fast it is.",
+      phoneAria:"GutNotes interactive demo based on the actual app screen: try the timer, sliders, body feelings, and save",
+      appTimer:"Timer", appPause:"Pause", appResume:"Resume", appSec:"sec",
+      appAmount:"Amount", appNotSet:"Not set", appType:"Type", appSelect:"Please select",
+      appBristol:"Bristol type", appAddBristol:"Add Bristol type", appUrge:"Urge",
+      appFeelings:"Body feelings",
+      feelBloat:"Bloating", feelRumble:"Rumbling", feelGas:"Gassy", feelAche:"Stomach ache",
+      feelCramp:"Cramping", feelSmooth:"Very smooth", feelNormal:"Normal",
+      appSave:"Save", appSaved:"Saved", appSavedToast:"✓ Saved (demo)",
+      appTabsAria:"App tabs", tabRecord:"Record", tabInfluence:"Influence", tabHistory:"History", tabAbout:"About",
+      demoNote:"Interactive demo based on the actual app screen — try the sliders, body feelings, timer, and save. Everything stays on this page; nothing is sent anywhere.",
       sec1Title:"Simple, private, low-pressure",
       sec1Intro:"Keeping a record shouldn't start with sign-up or a dozen steps. GutNotes focuses on one thing — logging — and does it quietly.",
       card1Title:"Fast, done in seconds",
-      card1Body:"Open the app, tap once, and the record is saved. <strong>No sign-up, no login</strong>, no hopping between fields — log it and put your phone down.",
+      card1Body:"Open the app, slide and tap a few times, and the record is saved. <strong>No sign-up, no login</strong>, no hopping between fields — log it and put your phone down.",
       card2Title:"Private, your data is yours",
       card2Body:"Records <strong>stay on your device</strong> and the developer collects none of your data. No account to manage — your daily rhythm is visible only to you.",
       card3Title:"Low-pressure, no nagging",
@@ -481,18 +604,24 @@
       navFeatures:"特長", navWhy:"作った理由", navFaq:"よくある質問", navDownload:"無料ダウンロード",
       pill:"iPhone · 基本の記録は無料",
       h1:'数秒で記録、<br /><span class="hl">プライベートに。</span>',
-      lede:"<strong>GutNotes</strong> は、排便と日常の感覚を記録するプライベートで手軽な日記です。登録不要、長い入力もなし。タップひとつで記録完了。データは端末内に保存され、開発者は収集しません。",
+      lede:"<strong>GutNotes</strong> は、排便と日常の感覚を記録するプライベートで手軽な日記です。登録不要、長い入力もなし。スライダーとタップで数秒で記録完了。データは端末内に保存され、開発者は収集しません。",
       storeAria:"App Store で GutNotes をダウンロード", storeSub:"App Store で", storeBig:"無料ダウンロード", storeBigFinal:"GutNotes を無料で入手",
       seeDiff:"違いを見る",
       trust1:"アカウント登録不要", trust2:"データは端末内のみ", trust3:"開発者はデータを収集しません",
-      phoneAria:"GutNotes のイメージ画面：今日の記録と1日平均",
-      scrSub:"静かに記録するだけ。", addRecord:"記録を追加", recorded:"記録済み", justNow:"たった今",
-      statLabel:"直近7日間<br />1日平均", statUnit:"回 / 日",
-      demoNote:"イメージ画面です —「記録を追加」をタップして速さを試してみてください。",
+      phoneAria:"実際のアプリ画面をもとにした GutNotes のインタラクティブなデモ：タイマー、スライダー、体の感覚、保存を試せます",
+      appTimer:"タイマー", appPause:"一時停止", appResume:"再開", appSec:"秒",
+      appAmount:"量", appNotSet:"未入力", appType:"タイプ", appSelect:"選択してください",
+      appBristol:"ブリストルタイプ", appAddBristol:"ブリストルタイプを追加", appUrge:"便意",
+      appFeelings:"体の感覚",
+      feelBloat:"お腹の張り", feelRumble:"お腹の音", feelGas:"ガス感", feelAche:"腹痛",
+      feelCramp:"さしこみ", feelSmooth:"とてもスムーズ", feelNormal:"普通",
+      appSave:"保存", appSaved:"保存済み", appSavedToast:"✓ 保存しました（デモ）",
+      appTabsAria:"アプリのタブ", tabRecord:"記録", tabInfluence:"影響", tabHistory:"履歴", tabAbout:"について",
+      demoNote:"実際のアプリ画面をもとにしたインタラクティブなデモです — スライダー、体の感覚、タイマー、保存を試してみてください。操作はこのページ内だけに残り、データは送信されません。",
       sec1Title:"シンプル、プライベート、気楽に",
       sec1Intro:"記録は、登録やたくさんの手順から始まるものではありません。GutNotes は記録することだけに集中し、それを静かに行います。",
       card1Title:"速い、数秒で完了",
-      card1Body:"アプリを開いてタップひとつで記録完了。<strong>登録もログインも不要</strong>で、項目を行き来して入力する必要もありません。記録したらスマホを置くだけです。",
+      card1Body:"アプリを開いてスライダーとタップで記録完了。<strong>登録もログインも不要</strong>で、項目を行き来して入力する必要もありません。記録したらスマホを置くだけです。",
       card2Title:"プライベート、データはあなたのもの",
       card2Body:"記録は<strong>あなたの端末内に保存</strong>され、開発者はデータを収集しません。管理するアカウントもなく、日常のリズムが見えるのはあなただけです。",
       card3Title:"気楽に、急かさない",
@@ -546,12 +675,50 @@
     var nav = normalize(navigator.language || (navigator.languages && navigator.languages[0]));
     return nav || "zh-Hant";
   }
-  function renderDate(lang){
-    var locale = lang === "en" ? "en-US" : (lang === "ja" ? "ja-JP" : "zh-Hant");
-    try{
-      document.getElementById("demoDate").textContent =
-        new Intl.DateTimeFormat(locale,{month:"short",day:"numeric",weekday:"short"}).format(new Date());
-    }catch(e){}
+  // Interactive demo state (based on the actual app screen; nothing is sent anywhere)
+  var timerState = "idle"; // idle | running | paused
+  var timerElapsed = 0, timerStartedAt = 0, timerInterval = null;
+  var savedFlag = false, saveTimeout = null;
+  function sliderFill(el){
+    var pct = el.max > 0 ? (Number(el.value) / Number(el.max)) * 100 : 0;
+    el.style.setProperty("--fill", pct + "%");
+  }
+  function updateAppDemoLabels(){
+    var dict = I18N[current];
+    [["amountSlider","amountValue"],["urgeSlider","urgeValue"]].forEach(function(pair){
+      var slider = document.getElementById(pair[0]);
+      var out = document.getElementById(pair[1]);
+      if(!slider || !out) return;
+      sliderFill(slider);
+      if(Number(slider.value) > 0){
+        out.textContent = slider.value + " / " + slider.max;
+        out.classList.add("set");
+      }else{
+        out.textContent = dict.appNotSet;
+        out.classList.remove("set");
+      }
+    });
+    var chosen = [];
+    document.querySelectorAll(".bristol-slider").forEach(function(slider, i){
+      sliderFill(slider);
+      slider.setAttribute("aria-label", dict.appBristol + " " + (i + 1));
+      if(Number(slider.value) > 0) chosen.push(slider.value);
+    });
+    var hint = document.getElementById("typeHint");
+    if(hint){
+      hint.textContent = chosen.length ? chosen.join(", ") : dict.appSelect;
+      hint.style.color = chosen.length ? "#8fe3b0" : "";
+      hint.style.fontWeight = chosen.length ? "700" : "";
+    }
+    var timerLabel = document.getElementById("timerBtnLabel");
+    if(timerLabel){
+      timerLabel.textContent = timerState === "running" ? dict.appPause
+        : (timerState === "paused" ? dict.appResume : dict.appTimer);
+    }
+    var saveLabel = document.getElementById("saveBtnLabel");
+    if(saveLabel) saveLabel.textContent = savedFlag ? dict.appSaved : dict.appSave;
+    var toast = document.getElementById("saveToast");
+    if(toast && savedFlag) toast.textContent = dict.appSavedToast;
   }
   function applyLang(lang, updateUrl){
     if(SUPPORTED.indexOf(lang) < 0) lang = "zh-Hant";
@@ -572,7 +739,7 @@
     document.querySelectorAll(".lang-switch button").forEach(function(btn){
       btn.setAttribute("aria-pressed", btn.getAttribute("data-lang") === lang ? "true" : "false");
     });
-    renderDate(lang);
+    updateAppDemoLabels();
     try{ window.localStorage.setItem("gutnotes-lang", lang); }catch(e){}
     if(updateUrl){
       try{
@@ -587,23 +754,77 @@
   });
   applyLang(initialLang(), false);
 
-  // Interactive demo: tapping add appends an entry and nudges the average
-  var entries = document.getElementById("entries");
-  var avg = document.getElementById("avgVal");
-  var baseTotal = 11; // illustrative 7-day total
-  document.getElementById("addBtn").addEventListener("click", function(){
-    var now = new Date();
-    var hh = String(now.getHours()).padStart(2,"0");
-    var mm = String(now.getMinutes()).padStart(2,"0");
-    var li = document.createElement("li");
-    li.className = "new";
-    li.innerHTML = '<span class="t"></span><span class="tag" data-i18n="justNow"></span>';
-    li.querySelector(".t").textContent = hh + ":" + mm;
-    li.querySelector(".tag").textContent = I18N[current].justNow;
-    entries.insertBefore(li, entries.firstChild);
-    baseTotal++;
-    avg.textContent = (baseTotal/7).toFixed(1);
-    while (entries.children.length > 4) entries.removeChild(entries.lastChild);
+  // Interactive demo wiring
+  document.querySelectorAll(".app-slider").forEach(function(slider){
+    sliderFill(slider);
+    slider.addEventListener("input", updateAppDemoLabels);
+  });
+
+  document.getElementById("addBristolBtn").addEventListener("click", function(){
+    var list = document.getElementById("bristolList");
+    var n = list.children.length + 1;
+    var row = document.createElement("div");
+    row.className = "bristol-row";
+    row.innerHTML =
+      '<div class="btitle"><span class="bnum"></span> <span data-i18n="appBristol"></span></div>' +
+      '<input class="app-slider bristol-slider" type="range" min="0" max="7" step="1" value="0" />' +
+      '<div class="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>';
+    row.querySelector(".bnum").textContent = n + ".";
+    row.querySelector('[data-i18n="appBristol"]').textContent = I18N[current].appBristol;
+    var slider = row.querySelector(".bristol-slider");
+    slider.addEventListener("input", updateAppDemoLabels);
+    list.appendChild(row);
+    updateAppDemoLabels();
+    row.scrollIntoView({block:"nearest"});
+  });
+
+  document.querySelectorAll(".feel-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      btn.setAttribute("aria-pressed", btn.getAttribute("aria-pressed") === "true" ? "false" : "true");
+    });
+  });
+
+  document.querySelectorAll(".tab-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      document.querySelectorAll(".tab-btn").forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+      btn.setAttribute("aria-pressed","true");
+    });
+  });
+
+  var timerBtn = document.getElementById("timerBtn");
+  var timerNum = document.getElementById("timerNum");
+  function renderTimer(){
+    var ms = timerElapsed + (timerState === "running" ? Date.now() - timerStartedAt : 0);
+    timerNum.textContent = String(Math.floor(ms / 1000));
+  }
+  timerBtn.addEventListener("click", function(){
+    if(timerState === "running"){
+      timerElapsed += Date.now() - timerStartedAt;
+      timerState = "paused";
+      window.clearInterval(timerInterval);
+      timerInterval = null;
+    }else{
+      timerStartedAt = Date.now();
+      timerState = "running";
+      timerInterval = window.setInterval(renderTimer, 200);
+    }
+    timerBtn.setAttribute("aria-pressed", timerState === "running" ? "true" : "false");
+    renderTimer();
+    updateAppDemoLabels();
+  });
+
+  document.getElementById("saveBtn").addEventListener("click", function(){
+    savedFlag = true;
+    var toast = document.getElementById("saveToast");
+    toast.textContent = I18N[current].appSavedToast;
+    toast.classList.add("show");
+    updateAppDemoLabels();
+    window.clearTimeout(saveTimeout);
+    saveTimeout = window.setTimeout(function(){
+      savedFlag = false;
+      toast.classList.remove("show");
+      updateAppDemoLabels();
+    }, 2400);
   });
 })();
 </script>
