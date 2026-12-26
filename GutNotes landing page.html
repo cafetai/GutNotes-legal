@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="description" content="GutNotes｜便便紀錄 — 私密快速的排便與日常感受日記。不用註冊、資料留在裝置、幾秒完成紀錄，可匯出或複製。" />
+<link rel="icon" href="data:," />
+<title>GutNotes｜便便紀錄 — 私密快速的排便與日常感受日記</title>
+<style>
+  :root{
+    color-scheme:light;
+    --bg:#f7fdfb; --bg2:#dff3f8; --surface:#ffffff; --surface2:#ffffff;
+    --ink:#173f3d; --muted:#47706d; --line:#d3ede8;
+    --brand:#0e9384; --brand-dark:#0b7a6e; --brand-soft:#ddf5ef;
+    --accent:#f5d76e; --accent-ink:#6b5205;
+    --phone:#c4ece4; --shadow:0 24px 56px rgba(18,140,128,.16);
+    --radius:22px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important;transition:none!important} }
+  body{
+    margin:0; color:var(--ink); background:var(--bg);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","PingFang SC","Microsoft JhengHei","Noto Sans TC","Segoe UI",sans-serif;
+    line-height:1.65; -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  /* ---------- nav ---------- */
+  header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:16px;min-height:60px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem;text-decoration:none;letter-spacing:.01em}
+  .brand .mark{width:34px;height:34px;flex:none;border-radius:10px;background:var(--brand);display:grid;place-items:center}
+  .brand small{display:block;font-size:.68rem;font-weight:600;color:var(--muted);letter-spacing:.14em}
+  .nav nav{margin-left:auto;display:flex;gap:4px;align-items:center}
+  .nav nav a{text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem;padding:10px 12px;border-radius:10px;min-height:40px;display:inline-flex;align-items:center}
+  .nav nav a:hover{color:var(--ink);background:var(--brand-soft)}
+  .btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;border-radius:999px;padding:12px 22px;min-height:48px;border:1px solid transparent;transition:transform .15s ease,background .15s ease}
+  .btn:active{transform:scale(.98)}
+  .btn-store{background:var(--brand-dark);color:#fff;box-shadow:0 10px 24px rgba(10,125,114,.22)}
+  .btn-store:hover{background:var(--brand)}
+  .btn-store .sub{display:block;font-size:.66rem;font-weight:500;opacity:.75;line-height:1.2;text-align:left}
+  .btn-store .big{display:block;font-size:1.02rem;line-height:1.25;text-align:left}
+  .btn-ghost{background:var(--surface);border-color:var(--line);color:var(--ink)}
+  .btn-ghost:hover{background:var(--brand-soft)}
+  .nav nav a.btn-nav{color:#fff}
+  .btn-nav{background:var(--brand-dark);color:#fff;padding:9px 18px;min-height:40px}
+  .btn-nav:hover{background:var(--brand-dark)}
+  @media(max-width:640px){ .nav nav a:not(.btn-nav){display:none} }
+
+  /* ---------- hero ---------- */
+  .hero{background:linear-gradient(160deg,var(--bg) 0%,var(--bg2) 100%);overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding-top:64px;padding-bottom:72px}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.85rem;font-weight:700;color:var(--brand-dark)}
+  .pill .dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+  h1{font-size:clamp(2.3rem,6vw,3.6rem);line-height:1.18;margin:20px 0 16px;letter-spacing:-.01em;font-weight:900}
+  h1 .hl{color:var(--brand);white-space:nowrap}
+  .lede{font-size:1.13rem;color:var(--muted);margin:0 0 28px;max-width:32em}
+  .lede strong{color:var(--ink)}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .trust{display:flex;flex-wrap:wrap;gap:8px 22px;margin:28px 0 0;padding:0;list-style:none;color:var(--muted);font-size:.93rem;font-weight:600}
+  .trust li{display:flex;align-items:center;gap:7px}
+  .trust svg{flex:none}
+
+  /* phone mock */
+  .phone-col{display:flex;flex-direction:column;align-items:center;gap:14px}
+  .phone{width:min(320px,86vw);background:var(--phone);border:1px solid var(--line);border-radius:44px;padding:12px;box-shadow:var(--shadow);transform:rotate(1.5deg)}
+  .screen{background:var(--surface2);border-radius:34px;padding:22px 18px 20px;min-height:520px;display:flex;flex-direction:column}
+  .notch{width:96px;height:22px;background:var(--phone);border-radius:999px;margin:-8px auto 14px}
+  .scr-head{display:flex;justify-content:space-between;align-items:baseline}
+  .scr-head .app{font-weight:800;font-size:1.05rem}
+  .scr-head .date{font-size:.8rem;color:var(--muted)}
+  .scr-sub{font-size:.85rem;color:var(--muted);margin:2px 0 16px}
+  .add-btn{width:100%;border:0;cursor:pointer;background:var(--brand-dark);color:#fff;font:inherit;font-weight:800;font-size:1rem;border-radius:16px;padding:15px;min-height:52px;display:flex;align-items:center;justify-content:center;gap:8px}
+  .add-btn:hover{background:var(--brand)}
+  .add-btn:active{transform:scale(.985)}
+  .entries{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:9px}
+  .entries li{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:11px 14px;display:flex;justify-content:space-between;align-items:center;font-size:.92rem}
+  .entries .t{font-weight:800;font-variant-numeric:tabular-nums}
+  .entries .tag{font-size:.76rem;font-weight:700;color:var(--brand-dark);background:var(--brand-soft);border-radius:999px;padding:3px 10px}
+  .entries li.new{animation:pop .35s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
+  .stat{margin-top:auto;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+  .stat .label{font-size:.82rem;color:var(--muted);font-weight:600}
+  .stat .val{font-size:1.35rem;font-weight:900;font-variant-numeric:tabular-nums}
+  .stat .val small{font-size:.8rem;font-weight:600;color:var(--muted)}
+  .demo-note{font-size:.8rem;color:var(--muted);margin:0;text-align:center}
+  @media(max-width:860px){
+    .hero-grid{grid-template-columns:1fr;gap:40px;padding-top:44px;padding-bottom:56px}
+    .phone{transform:none}
+  }
+
+  /* ---------- sections ---------- */
+  section{padding:68px 0}
+  .sec-head{max-width:640px;margin-bottom:36px}
+  h2{font-size:clamp(1.7rem,4vw,2.3rem);line-height:1.3;margin:0 0 12px;font-weight:900}
+  .sec-head p{color:var(--muted);margin:0;font-size:1.05rem}
+
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px}
+  .card .icon{width:52px;height:52px;border-radius:16px;background:var(--brand-soft);display:grid;place-items:center;margin-bottom:18px}
+  .card h3{margin:0 0 8px;font-size:1.22rem}
+  .card p{margin:0;color:var(--muted)}
+  .card p strong{color:var(--ink)}
+  @media(max-width:860px){ .cards{grid-template-columns:1fr} }
+
+  /* feature rows */
+  .features{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+  .feat{padding:8px 28px 8px 0}
+  .feat + .feat{border-left:1px solid var(--line);padding-left:28px}
+  .feat .num{font-size:.85rem;font-weight:800;color:var(--brand);letter-spacing:.12em}
+  .feat h3{margin:8px 0 6px;font-size:1.12rem}
+  .feat p{margin:0;color:var(--muted);font-size:.97rem}
+  @media(max-width:860px){
+    .feat-grid{grid-template-columns:1fr;gap:26px}
+    .feat{padding:0}
+    .feat + .feat{border-left:0;border-top:1px solid var(--line);padding:26px 0 0}
+  }
+
+  /* why */
+  .why-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:start}
+  .why-copy p{color:var(--muted);font-size:1.06rem;margin:0 0 16px}
+  .why-copy p strong{color:var(--ink)}
+  .why-copy .quote{font-size:1.3rem;line-height:1.55;font-weight:800;color:var(--ink);margin:0 0 20px}
+  .spec{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:8px 24px}
+  .spec dl{margin:0}
+  .spec .row{display:flex;justify-content:space-between;gap:20px;padding:15px 0;border-bottom:1px solid var(--line)}
+  .spec .row:last-child{border-bottom:0}
+  .spec dt{color:var(--muted);font-weight:600;flex:none}
+  .spec dd{margin:0;font-weight:700;text-align:right}
+  @media(max-width:860px){ .why-grid{grid-template-columns:1fr;gap:32px} }
+
+  /* faq */
+  .faq-list{display:flex;flex-direction:column;gap:12px;max-width:760px}
+  details{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:0 22px}
+  summary{cursor:pointer;font-weight:800;padding:18px 0;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary .chev{flex:none;transition:transform .2s ease;color:var(--brand)}
+  details[open] summary .chev{transform:rotate(180deg)}
+  details p{margin:0 0 20px;color:var(--muted)}
+  details p strong{color:var(--ink)}
+
+  /* final cta */
+  .final{background:linear-gradient(140deg,var(--brand-soft) 0%,var(--bg2) 100%);border:1px solid var(--line);color:var(--ink);border-radius:28px;padding:52px 32px;text-align:center;margin-bottom:72px}
+  .final h2{color:var(--ink)}
+  .final p{color:var(--muted);margin:0 auto 28px;max-width:34em}
+
+  footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--muted);font-size:.9rem}
+  footer .foot{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:flex-start}
+  footer .disclaimer{max-width:44em;margin:14px 0 0;font-size:.85rem;line-height:1.7}
+  footer a{font-weight:700;color:var(--brand-dark);text-decoration:none;padding:6px 0;display:inline-block}
+
+  /* language switcher */
+  .nav{flex-wrap:wrap;padding-top:8px;padding-bottom:8px;row-gap:8px}
+  .nav-links{margin-left:auto;display:flex;gap:4px;align-items:center}
+  .nav-links a{text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem;padding:10px 12px;border-radius:10px;min-height:40px;display:inline-flex;align-items:center}
+  .nav-links a:hover{color:var(--ink);background:var(--brand-soft)}
+  .lang-switch{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface);gap:2px}
+  .lang-switch button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:.85rem;font-weight:700;padding:7px 13px;border-radius:999px;cursor:pointer;min-height:36px;white-space:nowrap}
+  .lang-switch button:hover{color:var(--ink)}
+  .lang-switch button[aria-pressed="true"]{background:var(--brand-dark);color:#fff}
+  @media(max-width:760px){
+    .nav-links{display:none}
+    .brand{order:1}
+    .btn-nav{order:2;margin-left:auto}
+    .lang-switch{order:3;width:100%}
+    .lang-switch button{flex:1;padding:7px 6px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" data-i18n-aria="brandAria" aria-label="GutNotes 首頁">
+      <span class="mark" aria-hidden="true">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      </span>
+      <span>GutNotes<small data-i18n="brandSub">便便紀錄</small></span>
+    </a>
+    <nav class="nav-links" data-i18n-aria="navAria" aria-label="頁面導覽">
+      <a href="#features" data-i18n="navFeatures">賣點</a>
+      <a href="#why" data-i18n="navWhy">為什麼做</a>
+      <a href="#faq" data-i18n="navFaq">常見問題</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Language / 語言 / 言語">
+      <button type="button" data-lang="zh-Hant" aria-pressed="true">繁體中文</button>
+      <button type="button" data-lang="en" aria-pressed="false">English</button>
+      <button type="button" data-lang="ja" aria-pressed="false">日本語</button>
+    </div>
+    <a class="btn btn-nav" href="https://apps.apple.com/us/app/gutnotes/id6770604627" target="_blank" rel="noopener" data-i18n="navDownload">免費下載</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="pill"><span class="dot"></span><span data-i18n="pill">iPhone · 核心紀錄免費</span></span>
+        <h1 data-i18n="h1">幾秒記下，<br /><span class="hl">私密留給自己。</span></h1>
+        <p class="lede" data-i18n="lede"><strong>GutNotes｜便便紀錄</strong> 是一款私密快速的排便與日常感受日記。不用註冊、不用填一堆欄位，點一下就完成紀錄；資料留在你的裝置上，開發者不收集。</p>
+        <div class="cta-row">
+          <a class="btn btn-store" href="https://apps.apple.com/us/app/gutnotes/id6770604627" target="_blank" rel="noopener" data-i18n-aria="storeAria" aria-label="在 App Store 下載 GutNotes">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 12.54c-.03-2.89 2.36-4.27 2.47-4.34-1.35-1.97-3.44-2.24-4.18-2.27-1.78-.18-3.47 1.05-4.37 1.05-.9 0-2.29-1.02-3.77-1-1.94.03-3.72 1.13-4.72 2.86-2.01 3.49-.51 8.66 1.45 11.5.96 1.39 2.1 2.95 3.6 2.89 1.45-.06 2-.93 3.75-.93s2.25.93 3.78.9c1.56-.02 2.55-1.41 3.5-2.81 1.1-1.61 1.56-3.17 1.58-3.25-.03-.02-3.04-1.17-3.09-4.6ZM14.15 4.06c.8-.97 1.34-2.31 1.19-3.65-1.15.05-2.55.77-3.38 1.74-.74.86-1.39 2.23-1.22 3.55 1.29.1 2.6-.65 3.41-1.64Z"/></svg>
+            <span><span class="sub" data-i18n="storeSub">在 App Store</span><span class="big" data-i18n="storeBig">免費下載</span></span>
+          </a>
+          <a class="btn btn-ghost" href="#features" data-i18n="seeDiff">看看有什麼不同</a>
+        </div>
+        <ul class="trust">
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="trust1">不用註冊帳號</span></li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="trust2">資料留在裝置</span></li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="trust3">開發者不收集資料</span></li>
+        </ul>
+      </div>
+
+      <div class="phone-col">
+        <div class="phone" role="img" data-i18n-aria="phoneAria" aria-label="GutNotes 示意畫面：今日紀錄列表與平均統計">
+          <div class="screen">
+            <div class="notch" aria-hidden="true"></div>
+            <div class="scr-head"><span class="app">GutNotes</span><span class="date" id="demoDate">今天</span></div>
+            <p class="scr-sub" data-i18n="scrSub">安安靜靜，記下就好。</p>
+            <button class="add-btn" id="addBtn" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              <span data-i18n="addRecord">新增一筆紀錄</span>
+            </button>
+            <ul class="entries" id="entries">
+              <li><span class="t">08:12</span><span class="tag" data-i18n="recorded">已記錄</span></li>
+              <li><span class="t">13:40</span><span class="tag" data-i18n="recorded">已記錄</span></li>
+            </ul>
+            <div class="stat">
+              <span class="label" data-i18n="statLabel">最近 7 天<br />每日平均</span>
+              <span class="val"><span id="avgVal">1.6</span> <small data-i18n="statUnit">次 / 天</small></span>
+            </div>
+          </div>
+        </div>
+        <p class="demo-note" data-i18n="demoNote">示意畫面 — 點「新增一筆紀錄」試試看有多快。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- THREE SELLING POINTS -->
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-i18n="sec1Title">簡單、私密、低壓力</h2>
+        <p data-i18n="sec1Intro">紀錄這件事，不需要先註冊、也不需要很多步驟。GutNotes 只專注把紀錄做好，而且做得安靜。</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z"/></svg>
+          </div>
+          <h3 data-i18n="card1Title">快速，幾秒完成</h3>
+          <p data-i18n="card1Body">打開 App、點一下，紀錄就完成了。<strong>不用註冊、不用登入</strong>，也不用在每個欄位之間來回填寫，記完就放下手機。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          </div>
+          <h3 data-i18n="card2Title">私密，資料屬於你</h3>
+          <p data-i18n="card2Body">紀錄<strong>留在你的裝置上</strong>，開發者不收集你的資料。沒有帳號要管理，你的日常節奏只有你自己看得到。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4.5-2.6-8-5.6-8-10V5.5L12 3l8 2.5V11c0 4.4-3.5 7.4-8 10Z"/><path d="M9 11.5c1 1 2 1.5 3 1.5s2-.5 3-1.5"/></svg>
+          </div>
+          <h3 data-i18n="card3Title">低壓力，不催不吵</h3>
+          <p data-i18n="card3Body">不用為了紀錄而紀錄。想記的時候記，<strong>漏記一天也沒關係</strong>，它只是安靜地幫你留著紀錄，之後再回顧就好。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURE DETAIL -->
+  <section class="features" style="padding:56px 0">
+    <div class="wrap">
+      <div class="feat-grid">
+        <div class="feat">
+          <span class="num">01</span>
+          <h3 data-i18n="feat1Title">回顧日常節奏</h3>
+          <p data-i18n="feat1Body">內建平均統計，讓你一眼看出最近的紀錄節奏，不用自己翻日曆慢慢數。</p>
+        </div>
+        <div class="feat">
+          <span class="num">02</span>
+          <h3 data-i18n="feat2Title">匯出或複製，隨你整理</h3>
+          <p data-i18n="feat2Body">需要把紀錄帶走時，可以匯出或複製成文字，貼到你的筆記裡，或自己留存備份。</p>
+        </div>
+        <div class="feat">
+          <span class="num">03</span>
+          <h3 data-i18n="feat3Title">輕巧好上手</h3>
+          <p data-i18n="feat3Body">支援繁體中文、English 與日本語，核心紀錄功能免費使用。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section id="why">
+    <div class="wrap why-grid">
+      <div class="why-copy">
+        <h2 data-i18n="whyTitle">為什麼做 GutNotes</h2>
+        <p class="quote" data-i18n="whyQuote">一個安靜、不用註冊、資料留在自己手機裡的紀錄工具。</p>
+        <p data-i18n="whyP1">排便和日常感受是很私人的事。紀錄它，不應該先被註冊帳號和複雜步驟擋住。</p>
+        <p data-i18n="whyP2">GutNotes 是由獨立開發者做的小工具，想法很單純：<strong>幾秒記下、私密保存、需要時匯出整理</strong>。它不替你下任何判斷，只把紀錄這件事還給你。</p>
+        <p data-i18n="whyP3">如果你也想要一個簡單、私密、低壓力的紀錄方式，歡迎試試看。</p>
+      </div>
+      <div class="spec" data-i18n-aria="specAria" aria-label="App 資訊">
+        <dl>
+          <div class="row"><dt data-i18n="specPlatform">平台</dt><dd data-i18n="specPlatformVal">iPhone（iOS 17.5 以上）</dd></div>
+          <div class="row"><dt data-i18n="specLang">語言</dt><dd>繁體中文 / English / 日本語</dd></div>
+          <div class="row"><dt data-i18n="specPrice">費用</dt><dd data-i18n="specPriceVal">核心紀錄免費</dd></div>
+          <div class="row"><dt data-i18n="specAccount">帳號</dt><dd data-i18n="specAccountVal">不用註冊</dd></div>
+          <div class="row"><dt data-i18n="specData">資料</dt><dd data-i18n="specDataVal">留在裝置，開發者不收集</dd></div>
+          <div class="row"><dt data-i18n="specExport">匯出</dt><dd data-i18n="specExportVal">可匯出或複製紀錄</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="padding-top:8px">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-i18n="faqTitle">常見問題</h2>
+        <p data-i18n="faqIntro">下載前你可能想知道的事。</p>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary><span data-i18n="faq1Q">需要註冊帳號嗎？</span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <p data-i18n="faq1A">不用。下載後打開就能開始記錄，<strong>不需要註冊、不需要登入</strong>，也不用提供電子郵件。</p>
+        </details>
+        <details>
+          <summary><span data-i18n="faq2Q">我的資料會被收集嗎？</span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <p data-i18n="faq2A">不會。紀錄<strong>保存在你的裝置上</strong>，開發者不收集你的資料，App Store 隱私標籤也標示為「未收集資料」。</p>
+        </details>
+        <details>
+          <summary><span data-i18n="faq3Q">可以把紀錄匯出嗎？</span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <p data-i18n="faq3A">可以。你能<strong>匯出或複製</strong>紀錄內容，貼到自己的筆記、文件裡整理，或留作備份。</p>
+        </details>
+        <details>
+          <summary><span data-i18n="faq4Q">這是醫療 App 嗎？</span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <p data-i18n="faq4A">不是。GutNotes 只是<strong>個人紀錄與整理工具</strong>，不提供醫療診斷、治療建議或健康評估。如果你對身體狀況有疑問，請諮詢專業醫療人員。</p>
+        </details>
+        <details>
+          <summary><span data-i18n="faq5Q">免費嗎？支援哪些語言？</span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <p data-i18n="faq5A"><strong>核心紀錄功能免費</strong>，App 內有自願支持開發者的小額選項。介面支援繁體中文、English 與日本語，適用於 iPhone（iOS 17.5 以上）。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <div class="wrap">
+    <div class="final">
+      <h2 data-i18n="finalTitle">從今天開始，安靜地記下日常</h2>
+      <p data-i18n="finalBody">不用註冊、資料留在裝置、幾秒完成一筆紀錄。下載 GutNotes，把紀錄這件事變簡單。</p>
+      <a class="btn btn-store" href="https://apps.apple.com/us/app/gutnotes/id6770604627" target="_blank" rel="noopener" data-i18n-aria="storeAria" aria-label="在 App Store 下載 GutNotes">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 12.54c-.03-2.89 2.36-4.27 2.47-4.34-1.35-1.97-3.44-2.24-4.18-2.27-1.78-.18-3.47 1.05-4.37 1.05-.9 0-2.29-1.02-3.77-1-1.94.03-3.72 1.13-4.72 2.86-2.01 3.49-.51 8.66 1.45 11.5.96 1.39 2.1 2.95 3.6 2.89 1.45-.06 2-.93 3.75-.93s2.25.93 3.78.9c1.56-.02 2.55-1.41 3.5-2.81 1.1-1.61 1.56-3.17 1.58-3.25-.03-.02-3.04-1.17-3.09-4.6ZM14.15 4.06c.8-.97 1.34-2.31 1.19-3.65-1.15.05-2.55.77-3.38 1.74-.74.86-1.39 2.23-1.22 3.55 1.29.1 2.6-.65 3.41-1.64Z"/></svg>
+        <span><span class="sub" data-i18n="storeSub">在 App Store</span><span class="big" data-i18n="storeBigFinal">免費下載 GutNotes</span></span>
+      </a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <span><strong style="color:var(--ink)" data-i18n="footName">GutNotes｜便便紀錄</strong><br /><span data-i18n="footTag">私密快速的排便與日常感受日記</span></span>
+      <a href="https://apps.apple.com/us/app/gutnotes/id6770604627" target="_blank" rel="noopener" data-i18n="footStore">在 App Store 查看 →</a>
+    </div>
+    <p class="disclaimer" data-i18n="disclaimer">GutNotes 僅供個人紀錄與整理使用，不提供醫療診斷、治療建議或健康評估。如有身體不適或健康疑慮，請諮詢專業醫療人員。</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var I18N = {
+    "zh-Hant": {
+      _title:"GutNotes｜便便紀錄 — 私密快速的排便與日常感受日記",
+      _desc:"GutNotes｜便便紀錄 — 私密快速的排便與日常感受日記。不用註冊、資料留在裝置、幾秒完成紀錄，可匯出或複製。",
+      brandAria:"GutNotes 首頁", brandSub:"便便紀錄", navAria:"頁面導覽",
+      navFeatures:"賣點", navWhy:"為什麼做", navFaq:"常見問題", navDownload:"免費下載",
+      pill:"iPhone · 核心紀錄免費",
+      h1:'幾秒記下，<br /><span class="hl">私密留給自己。</span>',
+      lede:"<strong>GutNotes｜便便紀錄</strong> 是一款私密快速的排便與日常感受日記。不用註冊、不用填一堆欄位，點一下就完成紀錄；資料留在你的裝置上，開發者不收集。",
+      storeAria:"在 App Store 下載 GutNotes", storeSub:"在 App Store", storeBig:"免費下載", storeBigFinal:"免費下載 GutNotes",
+      seeDiff:"看看有什麼不同",
+      trust1:"不用註冊帳號", trust2:"資料留在裝置", trust3:"開發者不收集資料",
+      phoneAria:"GutNotes 示意畫面：今日紀錄列表與平均統計",
+      scrSub:"安安靜靜，記下就好。", addRecord:"新增一筆紀錄", recorded:"已記錄", justNow:"剛剛記錄",
+      statLabel:"最近 7 天<br />每日平均", statUnit:"次 / 天",
+      demoNote:"示意畫面 — 點「新增一筆紀錄」試試看有多快。",
+      sec1Title:"簡單、私密、低壓力",
+      sec1Intro:"紀錄這件事，不需要先註冊、也不需要很多步驟。GutNotes 只專注把紀錄做好，而且做得安靜。",
+      card1Title:"快速，幾秒完成",
+      card1Body:"打開 App、點一下，紀錄就完成了。<strong>不用註冊、不用登入</strong>，也不用在每個欄位之間來回填寫，記完就放下手機。",
+      card2Title:"私密，資料屬於你",
+      card2Body:"紀錄<strong>留在你的裝置上</strong>，開發者不收集你的資料。沒有帳號要管理，你的日常節奏只有你自己看得到。",
+      card3Title:"低壓力，不催不吵",
+      card3Body:"不用為了紀錄而紀錄。想記的時候記，<strong>漏記一天也沒關係</strong>，它只是安靜地幫你留著紀錄，之後再回顧就好。",
+      feat1Title:"回顧日常節奏", feat1Body:"內建平均統計，讓你一眼看出最近的紀錄節奏，不用自己翻日曆慢慢數。",
+      feat2Title:"匯出或複製，隨你整理", feat2Body:"需要把紀錄帶走時，可以匯出或複製成文字，貼到你的筆記裡，或自己留存備份。",
+      feat3Title:"輕巧好上手", feat3Body:"支援繁體中文、English 與日本語，核心紀錄功能免費使用。",
+      whyTitle:"為什麼做 GutNotes",
+      whyQuote:"一個安靜、不用註冊、資料留在自己手機裡的紀錄工具。",
+      whyP1:"排便和日常感受是很私人的事。紀錄它，不應該先被註冊帳號和複雜步驟擋住。",
+      whyP2:"GutNotes 是由獨立開發者做的小工具，想法很單純：<strong>幾秒記下、私密保存、需要時匯出整理</strong>。它不替你下任何判斷，只把紀錄這件事還給你。",
+      whyP3:"如果你也想要一個簡單、私密、低壓力的紀錄方式，歡迎試試看。",
+      specAria:"App 資訊", specPlatform:"平台", specPlatformVal:"iPhone（iOS 17.5 以上）",
+      specLang:"語言", specPrice:"費用", specPriceVal:"核心紀錄免費",
+      specAccount:"帳號", specAccountVal:"不用註冊",
+      specData:"資料", specDataVal:"留在裝置，開發者不收集",
+      specExport:"匯出", specExportVal:"可匯出或複製紀錄",
+      faqTitle:"常見問題", faqIntro:"下載前你可能想知道的事。",
+      faq1Q:"需要註冊帳號嗎？", faq1A:"不用。下載後打開就能開始記錄，<strong>不需要註冊、不需要登入</strong>，也不用提供電子郵件。",
+      faq2Q:"我的資料會被收集嗎？", faq2A:"不會。紀錄<strong>保存在你的裝置上</strong>，開發者不收集你的資料，App Store 隱私標籤也標示為「未收集資料」。",
+      faq3Q:"可以把紀錄匯出嗎？", faq3A:"可以。你能<strong>匯出或複製</strong>紀錄內容，貼到自己的筆記、文件裡整理，或留作備份。",
+      faq4Q:"這是醫療 App 嗎？", faq4A:"不是。GutNotes 只是<strong>個人紀錄與整理工具</strong>，不提供醫療診斷、治療建議或健康評估。如果你對身體狀況有疑問，請諮詢專業醫療人員。",
+      faq5Q:"免費嗎？支援哪些語言？", faq5A:"<strong>核心紀錄功能免費</strong>，App 內有自願支持開發者的小額選項。介面支援繁體中文、English 與日本語，適用於 iPhone（iOS 17.5 以上）。",
+      finalTitle:"從今天開始，安靜地記下日常",
+      finalBody:"不用註冊、資料留在裝置、幾秒完成一筆紀錄。下載 GutNotes，把紀錄這件事變簡單。",
+      footName:"GutNotes｜便便紀錄", footTag:"私密快速的排便與日常感受日記", footStore:"在 App Store 查看 →",
+      disclaimer:"GutNotes 僅供個人紀錄與整理使用，不提供醫療診斷、治療建議或健康評估。如有身體不適或健康疑慮，請諮詢專業醫療人員。"
+    },
+    "en": {
+      _title:"GutNotes — A private, quick bowel & daily-feeling diary",
+      _desc:"GutNotes is a private, quick diary for bowel movements and daily feelings. No sign-up, data stays on your device, log in seconds, export or copy anytime.",
+      brandAria:"GutNotes home", brandSub:"Bowel diary", navAria:"Page navigation",
+      navFeatures:"Features", navWhy:"Why GutNotes", navFaq:"FAQ", navDownload:"Free download",
+      pill:"iPhone · Core tracking free",
+      h1:'Log it in seconds,<br /><span class="hl">keep it private.</span>',
+      lede:"<strong>GutNotes</strong> is a private, quick diary for bowel movements and daily feelings. No sign-up, no long forms — one tap and you're done. Your data stays on your device, and the developer collects nothing.",
+      storeAria:"Download GutNotes on the App Store", storeSub:"Download on the", storeBig:"App Store", storeBigFinal:"Get GutNotes free",
+      seeDiff:"See what's different",
+      trust1:"No account needed", trust2:"Data stays on your device", trust3:"Developer collects no data",
+      phoneAria:"GutNotes illustrative screen: today's entries and daily average",
+      scrSub:"Quietly log it, that's all.", addRecord:"Add a record", recorded:"Logged", justNow:"Just now",
+      statLabel:"Last 7 days<br />daily average", statUnit:"times / day",
+      demoNote:"Illustrative screen — tap “Add a record” to see how fast it is.",
+      sec1Title:"Simple, private, low-pressure",
+      sec1Intro:"Keeping a record shouldn't start with sign-up or a dozen steps. GutNotes focuses on one thing — logging — and does it quietly.",
+      card1Title:"Fast, done in seconds",
+      card1Body:"Open the app, tap once, and the record is saved. <strong>No sign-up, no login</strong>, no hopping between fields — log it and put your phone down.",
+      card2Title:"Private, your data is yours",
+      card2Body:"Records <strong>stay on your device</strong> and the developer collects none of your data. No account to manage — your daily rhythm is visible only to you.",
+      card3Title:"Low-pressure, no nagging",
+      card3Body:"No logging for logging's sake. Log when you feel like it; <strong>missing a day is fine</strong>. It simply keeps your records quietly for when you look back.",
+      feat1Title:"See your daily rhythm", feat1Body:"Built-in averages show your recent rhythm at a glance — no flipping through a calendar and counting by hand.",
+      feat2Title:"Export or copy, your way", feat2Body:"When you need your records elsewhere, export or copy them as text into your notes, or keep a backup for yourself.",
+      feat3Title:"Light and easy to start", feat3Body:"Available in Traditional Chinese, English, and Japanese, with core tracking free to use.",
+      whyTitle:"Why GutNotes exists",
+      whyQuote:"A quiet record-keeping tool — no sign-up, with data kept on your own phone.",
+      whyP1:"Bowel movements and daily feelings are personal. Recording them shouldn't be blocked by account registration and complicated steps.",
+      whyP2:"GutNotes is a small tool by an independent developer, built on a simple idea: <strong>log in seconds, keep it private, export when you need to</strong>. It makes no judgments for you — it just hands record-keeping back to you.",
+      whyP3:"If you'd like a simple, private, low-pressure way to keep records, give it a try.",
+      specAria:"App information", specPlatform:"Platform", specPlatformVal:"iPhone (iOS 17.5 or later)",
+      specLang:"Languages", specPrice:"Price", specPriceVal:"Core tracking free",
+      specAccount:"Account", specAccountVal:"No sign-up",
+      specData:"Data", specDataVal:"Stays on device; developer collects none",
+      specExport:"Export", specExportVal:"Export or copy your records",
+      faqTitle:"Frequently asked questions", faqIntro:"Things you might want to know before downloading.",
+      faq1Q:"Do I need to create an account?", faq1A:"No. Download it, open it, and start logging — <strong>no sign-up, no login</strong>, and no email required.",
+      faq2Q:"Will my data be collected?", faq2A:"No. Records are <strong>stored on your device</strong>, the developer collects none of your data, and the App Store privacy label says “Data Not Collected.”",
+      faq3Q:"Can I export my records?", faq3A:"Yes. You can <strong>export or copy</strong> your records into your own notes or documents, or keep them as a backup.",
+      faq4Q:"Is this a medical app?", faq4A:"No. GutNotes is only a <strong>personal record-keeping and organizing tool</strong>. It does not provide medical diagnosis, treatment advice, or health assessment. If you have concerns about your health, please consult a medical professional.",
+      faq5Q:"Is it free? Which languages are supported?", faq5A:"<strong>Core tracking is free</strong>, with optional small in-app purchases to support the developer. The interface supports Traditional Chinese, English, and Japanese, on iPhone (iOS 17.5 or later).",
+      finalTitle:"Start quietly logging your days",
+      finalBody:"No sign-up, data stays on your device, one record in seconds. Download GutNotes and make record-keeping simple.",
+      footName:"GutNotes", footTag:"A private, quick bowel & daily-feeling diary", footStore:"View on the App Store →",
+      disclaimer:"GutNotes is for personal record-keeping and organizing only. It does not provide medical diagnosis, treatment advice, or health assessment. If you feel unwell or have health concerns, please consult a medical professional."
+    },
+    "ja": {
+      _title:"GutNotes — プライベートで手軽な排便・日常メモ日記",
+      _desc:"GutNotes は排便と日常の感覚を記録する、プライベートで手軽な日記アプリ。登録不要、データは端末内のみ、数秒で記録、エクスポートやコピーも可能。",
+      brandAria:"GutNotes ホーム", brandSub:"排便メモ", navAria:"ページナビゲーション",
+      navFeatures:"特長", navWhy:"作った理由", navFaq:"よくある質問", navDownload:"無料ダウンロード",
+      pill:"iPhone · 基本の記録は無料",
+      h1:'数秒で記録、<br /><span class="hl">プライベートに。</span>',
+      lede:"<strong>GutNotes</strong> は、排便と日常の感覚を記録するプライベートで手軽な日記です。登録不要、長い入力もなし。タップひとつで記録完了。データは端末内に保存され、開発者は収集しません。",
+      storeAria:"App Store で GutNotes をダウンロード", storeSub:"App Store で", storeBig:"無料ダウンロード", storeBigFinal:"GutNotes を無料で入手",
+      seeDiff:"違いを見る",
+      trust1:"アカウント登録不要", trust2:"データは端末内のみ", trust3:"開発者はデータを収集しません",
+      phoneAria:"GutNotes のイメージ画面：今日の記録と1日平均",
+      scrSub:"静かに記録するだけ。", addRecord:"記録を追加", recorded:"記録済み", justNow:"たった今",
+      statLabel:"直近7日間<br />1日平均", statUnit:"回 / 日",
+      demoNote:"イメージ画面です —「記録を追加」をタップして速さを試してみてください。",
+      sec1Title:"シンプル、プライベート、気楽に",
+      sec1Intro:"記録は、登録やたくさんの手順から始まるものではありません。GutNotes は記録することだけに集中し、それを静かに行います。",
+      card1Title:"速い、数秒で完了",
+      card1Body:"アプリを開いてタップひとつで記録完了。<strong>登録もログインも不要</strong>で、項目を行き来して入力する必要もありません。記録したらスマホを置くだけです。",
+      card2Title:"プライベート、データはあなたのもの",
+      card2Body:"記録は<strong>あなたの端末内に保存</strong>され、開発者はデータを収集しません。管理するアカウントもなく、日常のリズムが見えるのはあなただけです。",
+      card3Title:"気楽に、急かさない",
+      card3Body:"記録のための記録は不要です。気が向いたときに記録し、<strong>1日忘れても大丈夫</strong>。あとで振り返れるよう、静かに記録を残しておくだけです。",
+      feat1Title:"日常のリズムを振り返る", feat1Body:"平均統計を内蔵しているので、最近のリズムがひと目でわかります。カレンダーをめくって数える必要はありません。",
+      feat2Title:"エクスポートやコピーで整理", feat2Body:"記録を持ち出したいときは、テキストとしてエクスポートやコピーができます。メモに貼ったり、バックアップとして残したりできます。",
+      feat3Title:"軽くて始めやすい", feat3Body:"繁體中文・English・日本語に対応し、基本の記録機能は無料で使えます。",
+      whyTitle:"GutNotes を作った理由",
+      whyQuote:"静かで、登録不要、データは自分のスマホの中だけにある記録ツール。",
+      whyP1:"排便や日常の感覚は、とても個人的なことです。それを記録するのに、アカウント登録や複雑な手順に邪魔されるべきではありません。",
+      whyP2:"GutNotes は個人開発者が作った小さなツールで、考え方はシンプルです：<strong>数秒で記録し、プライベートに保存し、必要なときにエクスポートして整理する</strong>。あなたに代わって判断はせず、記録することをあなた自身に返します。",
+      whyP3:"シンプルでプライベート、気楽な記録方法がほしい方は、ぜひ試してみてください。",
+      specAria:"アプリ情報", specPlatform:"プラットフォーム", specPlatformVal:"iPhone（iOS 17.5 以降）",
+      specLang:"言語", specPrice:"料金", specPriceVal:"基本の記録は無料",
+      specAccount:"アカウント", specAccountVal:"登録不要",
+      specData:"データ", specDataVal:"端末内に保存、開発者は収集しません",
+      specExport:"エクスポート", specExportVal:"記録のエクスポートやコピーが可能",
+      faqTitle:"よくある質問", faqIntro:"ダウンロード前に知っておきたいこと。",
+      faq1Q:"アカウント登録は必要ですか？", faq1A:"不要です。ダウンロードして開けばすぐに記録を始められます。<strong>登録もログインも不要</strong>で、メールアドレスも必要ありません。",
+      faq2Q:"私のデータは収集されますか？", faq2A:"されません。記録は<strong>あなたの端末内に保存</strong>され、開発者はデータを収集しません。App Store のプライバシーラベルでも「データは収集されません」と表示されています。",
+      faq3Q:"記録をエクスポートできますか？", faq3A:"できます。記録を<strong>エクスポートやコピー</strong>して、自分のメモや文書に貼って整理したり、バックアップとして残したりできます。",
+      faq4Q:"これは医療アプリですか？", faq4A:"いいえ。GutNotes は<strong>個人的な記録・整理ツール</strong>です。医療診断、治療のアドバイス、健康評価は提供しません。体調に不安がある場合は、医療専門家にご相談ください。",
+      faq5Q:"無料ですか？対応言語は？", faq5A:"<strong>基本の記録機能は無料</strong>で、開発者を支援する任意の少額課金があります。画面は繁體中文・English・日本語に対応し、iPhone（iOS 17.5 以降）で使えます。",
+      finalTitle:"今日から、静かに日常を記録しよう",
+      finalBody:"登録不要、データは端末内のみ、1件の記録は数秒で完了。GutNotes をダウンロードして、記録をシンプルに。",
+      footName:"GutNotes", footTag:"プライベートで手軽な排便・日常メモ日記", footStore:"App Store で見る →",
+      disclaimer:"GutNotes は個人的な記録と整理のためのツールです。医療診断、治療のアドバイス、健康評価は提供しません。体調不良や健康上の不安がある場合は、医療専門家にご相談ください。"
+    }
+  };
+  var SUPPORTED = ["zh-Hant","en","ja"];
+  var current = "zh-Hant";
+
+  function normalize(v){
+    if(!v) return null;
+    v = String(v).toLowerCase();
+    if(v.indexOf("ja") === 0) return "ja";
+    if(v.indexOf("en") === 0) return "en";
+    if(v.indexOf("zh") === 0) return "zh-Hant";
+    return null;
+  }
+  function initialLang(){
+    try{
+      var q = new URLSearchParams(window.location.search).get("lang");
+      var fromUrl = normalize(q);
+      if(fromUrl) return fromUrl;
+    }catch(e){}
+    try{
+      var saved = normalize(window.localStorage.getItem("gutnotes-lang"));
+      if(saved) return saved;
+    }catch(e){}
+    var nav = normalize(navigator.language || (navigator.languages && navigator.languages[0]));
+    return nav || "zh-Hant";
+  }
+  function renderDate(lang){
+    var locale = lang === "en" ? "en-US" : (lang === "ja" ? "ja-JP" : "zh-Hant");
+    try{
+      document.getElementById("demoDate").textContent =
+        new Intl.DateTimeFormat(locale,{month:"short",day:"numeric",weekday:"short"}).format(new Date());
+    }catch(e){}
+  }
+  function applyLang(lang, updateUrl){
+    if(SUPPORTED.indexOf(lang) < 0) lang = "zh-Hant";
+    current = lang;
+    var dict = I18N[lang];
+    document.documentElement.lang = lang;
+    document.title = dict._title;
+    var meta = document.querySelector('meta[name="description"]');
+    if(meta) meta.setAttribute("content", dict._desc);
+    document.querySelectorAll("[data-i18n]").forEach(function(el){
+      var v = dict[el.getAttribute("data-i18n")];
+      if(v != null) el.innerHTML = v;
+    });
+    document.querySelectorAll("[data-i18n-aria]").forEach(function(el){
+      var v = dict[el.getAttribute("data-i18n-aria")];
+      if(v != null) el.setAttribute("aria-label", v);
+    });
+    document.querySelectorAll(".lang-switch button").forEach(function(btn){
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-lang") === lang ? "true" : "false");
+    });
+    renderDate(lang);
+    try{ window.localStorage.setItem("gutnotes-lang", lang); }catch(e){}
+    if(updateUrl){
+      try{
+        var url = new URL(window.location.href);
+        url.searchParams.set("lang", lang);
+        window.history.replaceState(null, "", url.toString());
+      }catch(e){}
+    }
+  }
+  document.querySelectorAll(".lang-switch button").forEach(function(btn){
+    btn.addEventListener("click", function(){ applyLang(btn.getAttribute("data-lang"), true); });
+  });
+  applyLang(initialLang(), false);
+
+  // Interactive demo: tapping add appends an entry and nudges the average
+  var entries = document.getElementById("entries");
+  var avg = document.getElementById("avgVal");
+  var baseTotal = 11; // illustrative 7-day total
+  document.getElementById("addBtn").addEventListener("click", function(){
+    var now = new Date();
+    var hh = String(now.getHours()).padStart(2,"0");
+    var mm = String(now.getMinutes()).padStart(2,"0");
+    var li = document.createElement("li");
+    li.className = "new";
+    li.innerHTML = '<span class="t"></span><span class="tag" data-i18n="justNow"></span>';
+    li.querySelector(".t").textContent = hh + ":" + mm;
+    li.querySelector(".tag").textContent = I18N[current].justNow;
+    entries.insertBefore(li, entries.firstChild);
+    baseTotal++;
+    avg.textContent = (baseTotal/7).toFixed(1);
+    while (entries.children.length > 4) entries.removeChild(entries.lastChild);
+  });
+})();
+</script>
+</body>
+</html>
